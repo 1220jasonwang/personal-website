@@ -62,10 +62,16 @@ body {
   z-index: -5;
   transform: scale(1.02);
   filter: saturate(1.12) contrast(1.04);
+  opacity: 1;
+  transition: opacity 480ms ease;
 }
 
 .site-bg-video {
   z-index: -4;
+}
+
+body.bg-video-ready .site-bg-poster {
+  opacity: 0;
 }
 
 body::before {

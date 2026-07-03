@@ -6,6 +6,7 @@ const form = document.querySelector("#contactForm");
 const statusText = document.querySelector("#formStatus");
 const cursorGlow = document.querySelector(".cursor-glow");
 const pointerRipple = document.querySelector(".pointer-ripple");
+const bgVideo = document.querySelector(".site-bg-video");
 const navLinks = [...document.querySelectorAll(".nav-links a")];
 const themeToggle = document.querySelector(".theme-toggle");
 const cubeStage = document.querySelector(".creator-cube-stage");
@@ -63,6 +64,47 @@ let cubeDrag = {
 };
 let cubeAuto = { frame: 0, baseTransform: "", startTime: 0 };
 let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+
+function requestNebulaPlayback() {
+  if (!bgVideo) return;
+
+  bgVideo.muted = true;
+  bgVideo.loop = true;
+  bgVideo.playsInline = true;
+
+  const playRequest = bgVideo.play();
+  if (playRequest && typeof playRequest.catch === "function") {
+    playRequest.catch(() => {
+      document.body.classList.remove("bg-video-ready");
+    });
+  }
+}
+
+function initNebulaBackground() {
+  if (!bgVideo) return;
+
+  const markReady = () => document.body.classList.add("bg-video-ready");
+  const markFallback = () => document.body.classList.remove("bg-video-ready");
+
+  bgVideo.addEventListener("playing", markReady);
+  bgVideo.addEventListener("canplay", requestNebulaPlayback);
+  bgVideo.addEventListener("pause", () => {
+    if (!document.hidden) requestNebulaPlayback();
+  });
+  bgVideo.addEventListener("error", markFallback);
+
+  window.addEventListener("pageshow", requestNebulaPlayback);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    requestNebulaPlayback();
+  });
+
+  ["pointerdown", "touchstart", "keydown"].forEach((eventName) => {
+    window.addEventListener(eventName, requestNebulaPlayback, { passive: true, once: true });
+  });
+
+  requestNebulaPlayback();
+}
 
 function resizeCanvas() {
   width = window.innerWidth;
@@ -511,6 +553,7 @@ window.addEventListener("mouseleave", hidePointer);
 window.addEventListener("pointerup", stopCubeDrag);
 
 initTheme();
+initNebulaBackground();
 resizeCanvas();
 drawStars();
 drawExhaust();
