@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="AI训练师个人网站，展示技能、项目作品集与联系方式。"
+    />
+    <title>AI训练师个人网站</title>
+    <link rel="stylesheet" href="styles.css?v=nebula-video-bg-1" />
+  </head>
+  <body>
+    <img class="site-bg-poster" src="星云背景/preview.jpg" alt="" aria-hidden="true" />
+    <video class="site-bg-video" poster="星云背景/preview.jpg" autoplay muted loop playsinline aria-hidden="true">
+      <source src="星云背景/合成 1~2.mp4" type="video/mp4" />
+    </video>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <canvas id="cursorTrail" aria-hidden="true"></canvas>
+    <div class="cursor-glow" aria-hidden="true"></div>
+    <div class="pointer-ripple" aria-hidden="true"></div>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="#top" aria-label="Back to home">
+          <span class="brand-mark"></span>
+          <span>AI Trainer</span>
+        </a>
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#profile">Profile</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Portfolio</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="theme-toggle" type="button" aria-label="切换主题" aria-pressed="false">
+          <span class="theme-toggle-icon" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <main id="top">
+        <section class="hero-section" aria-labelledby="hero-title">
+          <div class="hero-media" aria-hidden="true"></div>
+          <div
+            class="creator-cube-stage"
+            style="
+              --cube-front: url('个人照片/beauty_20231229135745_edit_392074760293815.jpg');
+              --cube-right: url('个人照片/MTXX_MH20240125_132420061.jpg');
+              --cube-back: url('个人照片/MTXX_MH20240601_205609724.jpg');
+              --cube-left: url('个人照片/MTXX_MR20221222190556918.jpg');
+              --cube-top: url('个人照片/retouch_2022121712281113.jpg');
+              --cube-bottom: url('个人照片/Videoframe_20220715_155909_com.huawei.himovie.jpg');
+            "
+          >
+            <button class="cube-reload" type="button" aria-label="重新翻转六面体">
+              <span aria-hidden="true">↻</span>
+              Reload Box
+            </button>
+            <div class="cube-copy" aria-hidden="true">
+              <strong>Creator</strong>
+              <span>View More</span>
+            </div>
+            <div class="cube-scene" aria-label="自动翻转的六面体作品展示">
+              <div class="creator-cube">
+                <div class="cube-face cube-face-front"></div>
+                <div class="cube-face cube-face-right"></div>
+                <div class="cube-face cube-face-back"></div>
+                <div class="cube-face cube-face-left"></div>
+                <div class="cube-face cube-face-top"></div>
+                <div class="cube-face cube-face-bottom"></div>
+              </div>
+            </div>
+          </div>
+          <div class="hero-content">
+            <p class="eyebrow">Human-in-the-loop AI Training</p>
+            <h1 id="hero-title">王愉翔</h1>
+            <p class="hero-subtitle">
+              我是一名 AI 训练师，专注于数据标注、提示词优化、模型评估与人机协作流程设计。
+            </p>
+            <div class="hero-actions">
+              <a class="button primary" href="#projects">查看作品</a>
+              <a class="button secondary" href="#contact">预约沟通</a>
+            </div>
+          </div>
+          <div class="hero-stats" aria-label="核心能力概览">
+            <div>
+              <strong>4+</strong>
+              <span>AI训练方向</span>
+            </div>
+            <div>
+              <strong>3</strong>
+              <span>精选项目</span>
+            </div>
+            <div>
+              <strong>100%</strong>
+              <span>质量导向</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section profile-section" id="profile" aria-labelledby="profile-title">
+          <div class="section-heading">
+            <p class="eyebrow">Profile</p>
+            <h2 id="profile-title">Profile</h2>
+          </div>
+          <div class="profile-placeholder">
+            <div class="profile-text">
+              <p>Profile content placeholder. You can add a personal summary, education background, work direction, and interview highlights here.</p>
+            </div>
+            <div class="profile-photo-slot" aria-label="Photo placeholder">
+              <span>Photo</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" id="skills" aria-labelledby="skills-title">
+          <div class="section-heading">
+            <p class="eyebrow">Skill Matrix</p>
+            <h2 id="skills-title">技能卡片</h2>
+          </div>
+          <div class="skill-grid">
+            <article class="skill-card">
+              <span class="card-icon">01</span>
+              <h3>数据标注与质检</h3>
+              <p>制定标注规范，处理多轮校验，提升语料一致性与模型可学习性。</p>
+              <div class="skill-meter" style="--target: 92%">
+                <span></span>
+              </div>
+            </article>
+            <article class="skill-card">
+              <span class="card-icon">02</span>
+              <h3>Prompt Engineering</h3>
+              <p>设计任务提示、评估提示和安全边界，让模型输出更稳定、更可控。</p>
+              <div class="skill-meter" style="--target: 88%">
+                <span></span>
+              </div>
+            </article>
+            <article class="skill-card">
+              <span class="card-icon">03</span>
+              <h3>模型评估</h3>
+              <p>构建评测维度，定位幻觉、偏见、格式错误和复杂指令遵循问题。</p>
+              <div class="skill-meter" style="--target: 86%">
+                <span></span>
+              </div>
+            </article>
+            <article class="skill-card">
+              <span class="card-icon">04</span>
+              <h3>AI工作流设计</h3>
+              <p>将人工经验拆解成可复用流程，连接工具、数据和反馈闭环。</p>
+              <div class="skill-meter" style="--target: 84%">
+                <span></span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" id="projects" aria-labelledby="projects-title">
+          <div class="section-heading">
+            <p class="eyebrow">Portfolio</p>
+            <h2 id="projects-title">项目作品集</h2>
+          </div>
+          <div class="project-grid">
+            <article class="project-card" data-project="llm-evaluation">
+              <div class="project-orbit"></div>
+              <p class="project-tag">LLM Evaluation</p>
+              <h3>中文大模型回答质量评估</h3>
+              <p>
+                设计多维评分表，对准确性、完整性、语气和安全性进行人工评估，沉淀可复用评测样例。
+              </p>
+              <button class="project-open" type="button" aria-label="了解中文大模型回答质量评估项目">了解更多</button>
+            </article>
+            <article class="project-card" data-project="prompt-system">
+              <div class="project-orbit"></div>
+              <p class="project-tag">Prompt System</p>
+              <h3>客服场景提示词体系</h3>
+              <p>
+                搭建角色设定、知识调用、拒答策略和升级转人工规则，提升业务回复稳定性。
+              </p>
+              <button class="project-open" type="button" aria-label="了解客服场景提示词体系项目">了解更多</button>
+            </article>
+            <article class="project-card" data-project="data-pipeline">
+              <div class="project-orbit"></div>
+              <p class="project-tag">Data Pipeline</p>
+              <h3>训练数据清洗与标签规范</h3>
+              <p>
+                梳理原始语料，建立标签层级与错误案例库，支持团队高效协同标注。
+              </p>
+              <button class="project-open" type="button" aria-label="了解训练数据清洗与标签规范项目">了解更多</button>
+            </article>
+          </div>
+        </section>
+
+        <section class="section contact-section" id="contact" aria-labelledby="contact-title">
+          <div class="contact-copy">
+            <p class="eyebrow">Contact</p>
+            <h2 id="contact-title">联系我</h2>
+            <p>
+              如果你正在寻找能够理解业务语境、重视交付质量并善于和模型对话的 AI 训练师，欢迎联系我。
+            </p>
+            <div class="contact-list">
+              <a href="mailto:jarin_1220@163.com">jarin_1220@163.com</a>
+              <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://www.xiaohongshu.com/" target="_blank" rel="noreferrer">小红书</a>
+              <span>WeChat: Jarin_1220</span>
+            </div>
+          </div>
+          <form class="contact-form" id="contactForm">
+            <label>
+              <span>姓名</span>
+              <input type="text" name="name" placeholder="请输入姓名" required />
+            </label>
+            <label>
+              <span>邮箱</span>
+              <input type="email" name="email" placeholder="name@company.com" required />
+            </label>
+            <label>
+              <span>留言</span>
+              <textarea name="message" rows="5" placeholder="简单介绍你的需求" required></textarea>
+            </label>
+            <button class="button primary" type="submit">发送消息</button>
+            <p class="form-status" id="formStatus" role="status"></p>
+          </form>
+        </section>
+      </main>
+    </div>
+    <div class="project-modal" id="projectModal" aria-hidden="true">
+      <div class="modal-backdrop" data-close-modal></div>
+      <article class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" type="button" aria-label="关闭弹窗" data-close-modal>×</button>
+        <p class="project-tag" id="modalTag"></p>
+        <h2 id="modalTitle"></h2>
+        <p id="modalBody"></p>
+        <div class="modal-highlights" id="modalHighlights"></div>
+      </article>
+    </div>
+    <script src="script.js?v=profile-contact-1"></script>
+  </body>
+</html>
